@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import Posts from '../components/Posts';
+import Discount from '../components/Discount';
 import { useOutletContext } from 'react-router-dom';
 
 function Home(){
 
     const [postData, setPostData] = useState([])
-    const {posts, deletePost} = useOutletContext()
+    const {posts, deletePost, updatePost} = useOutletContext()
 
     useEffect(()=>{
 
@@ -23,16 +24,15 @@ function Home(){
                 console.log(error)
             }
             
-
         }
-        
 
+        
 
         postInfo()
         
     }, []);
 
-    
+
  
 
     return(
@@ -40,11 +40,7 @@ function Home(){
         <>
         <title>Medium Home</title>
         <div className='flex flex-col gap-10'>
-            <div className='bg-amber-400 border-2 border-solid border-x-black h-12 w-full flex flex-row justify-center items-center gap-2'>
-                <div className='rounded-md bg-white h-8 w-35 content-center text-center'><h1>Welcome Offer</h1></div>
-                <p>Access to Everything. Now 30% off.</p>
-                <p className='hover:cursor-pointer underline decoration-1 underline-offset-3'>Upgrade Now</p>
-            </div>
+            <Discount/>
 
             <div className='flex flex-row h-full justify-center'>
 
@@ -61,14 +57,16 @@ function Home(){
                             {posts.map((post) => (
                                 <Posts
                                     key={post.postId}
-                                    userId={post.userId}
+                                    id={post.userId}
                                     title={post.title}
                                     body={post.body}
                                     liked_num={post.liked_num}
                                     onDelete={() => deletePost(post.postId)}
+                                    onUpdate={()=> updatePost(post.postId)}
 
 
                                 />
+
                             ))} 
                         
 
@@ -76,6 +74,7 @@ function Home(){
 
                             <Posts
                                 key={postContent.id}
+                                id={postContent.id}
                                 userId={postContent.userId}
                                 title={postContent.title}
                                 body={postContent.body}
@@ -87,6 +86,8 @@ function Home(){
                                         p.filter(post => post.id != postContent.id)
                                     )
                                 }}
+
+                                onUpdate={()=>updatePost(postContent.id)}
                             />
 
                         ))}

@@ -6,7 +6,7 @@ import {NavLink, Outlet, Link} from 'react-router-dom';
 function Navigation(){
 
 
-    const [posts, setPosts] = useState([])
+
 
     const sideNavList = [
         {
@@ -47,7 +47,7 @@ function Navigation(){
 
 
 
-
+    const [posts, setPosts] = useState([])
 
     //Adding Posts
     async function addPost(title, body){
@@ -69,34 +69,36 @@ function Navigation(){
     }
 
     //Updating Posts
+
+
     async function updatePost(id, title, body) {
 
-        const response = await fetch(`https://dummyjson.com/posts/${id}`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                title,
-                body
-            }
-        )
+   
+        try{
+            const response = await fetch(`https://dummyjson.com/posts/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    title,
+                    body
+                })   
+            })   
+            const updated = await response.json()
 
-    
-        })
 
-        const updated = await response.json()
+            console.log(updated)
+            
+            
+        }catch(error){
+            console.log(error)
+        }
 
-        setPosts(p =>
-            p.map(post =>
-                post.id === id
-                    ? { ...post, title: updated.title, body: updated.body }
-                    : post
-            )
-        )
+        setPosts(prev => prev.map(p => p.postId === id ? { ...p, title, body } : p))
+
+
     }
-
     //Deleting Posts
     async function deletePost(id){
-        console.log('deleting', id, typeof id)
 
         try{
             const response = await fetch(
@@ -117,32 +119,23 @@ function Navigation(){
   
 
 
-
-    const [menuClassToggle, setMenuClassToggle] = useState('h-full w-0 border-white  text-lg flex flex-col justify-baseline overflow-hidden duration-300 ease-in');
-
-
-    const clickCount = useRef(0)    
-    const menuRef = useRef(false) 
-
+    //Side Nagivation Width Change
     const [mainSideWidth, setMainSideWidth] = useState("w-full")
     const [mainMarginWidth, setMainMarginWidth] = useState('0')
+    const [menuClassToggle, setMenuClassToggle] = useState('h-full w-0 border-white  text-lg flex flex-col justify-baseline overflow-hidden duration-300 ease-in');
 
-    
+    //Menu Toggle
+    const clickCount = useRef(0)     
     function clicked(){
-
-
-       
-        
-        
         if(clickCount.current % 2 === 0){
             setMainSideWidth('w-[calc(100%-200px)]')
-            menuRef.current = true
+
             setMenuClassToggle(`h-full w-50 border-2 border-white border-r-zinc-200 text-lg flex flex-col justify-baseline overflow-hidden duration-300 ease-in`)
             setMainMarginWidth('ml-50')
 
 
         }else{
-            menuRef.current = false
+
             setMainSideWidth("w-full")
             setMainMarginWidth('ml-0')
             setMenuClassToggle(`h-full w-0 border-white  text-lg flex flex-col justify-baseline overflow-hidden duration-300 ease-in`)

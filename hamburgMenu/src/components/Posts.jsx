@@ -1,47 +1,50 @@
 
-import { useState } from "react"
+import { useState, useRef } from "react"
 import { useNavigate} from "react-router-dom"
 
-function Posts ({userId, title, body, liked_num, onDelete}){
+function Posts ({id, userId, title, body, liked_num, onDelete, onUpdate}){
 
-    const [twoIconDisplay, setTwoIconDisplay] = useState('hidden')
+    const [twoIconDisplay, setTwoIconDisplay] = useState('h-5')
     const navigate = useNavigate()
-    let count = 0
+    const clickCount = useRef(0)   
+
 
     function IconToggle(){
         
-        if(count % 2 === 0){
-            setTwoIconDisplay('block')            
+        if(clickCount.current % 2 === 0){
+            setTwoIconDisplay('h-20')            
             console.log("YES")
         }else{
-            setTwoIconDisplay('hidden')            
+            setTwoIconDisplay('h-5')            
         }
 
-        count++
-        console.log(count)
+        clickCount.current++  
+
 
     }
 
 
-    function UpdatePost(){
-        navigate('/update-post', {
-            state: {
-                post: {
-                    title,
-                    body
-                }
-            }
-        })
+    // function onUpdate(){
+    //     navigate('/update-post', {
+    //         state: {
+    //             post: {
 
-    }
+    //                 title,
+    //                 body
+    //             }
+    //         }
+    //     })
+
+    // }
 
 
     return(
 
         <>
             <article className=" flex flex-col h-full gap-3 w-full p-3 bg-white border-2 border-solid border-white border-b-gray-200 hover:bg-gray-100 hover:cursor-pointer">
-                <div className="h-10 w-full flex flex-row justify-end">
-                    <div className="flex flex-row justify-center items-center gap-1.5 w-20 h-8 active:bg-mist-600 rounded-xl" 
+                <div className={`${twoIconDisplay}  w-full flex flex-col gap-5 items-end overflow-hidden duration-500 ease-in-out`}>
+                    {/* Post Menu Buttons */}
+                    <div className="flex flex-row justify-center items-center gap-1.5 w-20 hover:bg-mist-400/30 active:bg-mist-600 rounded-xl" 
                     onClick={()=>{IconToggle()}}
                     >
                         <div className="bg-mist-400 rounded-full h-3 w-3"></div>
@@ -49,18 +52,27 @@ function Posts ({userId, title, body, liked_num, onDelete}){
                         <div className="bg-mist-400 rounded-full h-3 w-3"></div>                        
                     </div>
 
-                </div>
-                <div className={` xl:ml-150 lg:ml-100 md:ml-50 w-30 ${twoIconDisplay} flex flex-row gap-2`}>
-                    <span className="material-symbols-outlined bg-red-300 hover:bg-red-400 p-2 rounded-full"
-                    onClick={()=>{
-                        onDelete() 
-                    }}
-                    >delete</span>
-                    <span className="material-symbols-outlined bg-orange-300 hover:bg-orange-400 p-2 rounded-full"
-                    onClick={()=>{
-                        UpdatePost()
-                    }}
-                    >edit</span>
+                    {/* Delete & Update Buttons */}
+                    <div className="flex flex-row gap-5">
+                        <span className="material-symbols-outlined w-10 bg-red-300 hover:bg-red-400 p-2 rounded-full"
+                        onClick={()=>{
+                            onDelete() 
+                        }}
+                        >delete</span>
+                        <span className="material-symbols-outlined w-10 bg-orange-300 hover:bg-orange-400 p-2 rounded-full"
+                        onClick={()=>{
+                            onUpdate()
+                            navigate('/update-post', {
+                                    state: {post: {
+                                        id,
+                                        title,
+                                        body
+                                    }
+                                }
+                            })
+                        }}
+                        >edit</span>
+                    </div>
 
                 </div>
                 <div className="flex flex-col gap-5">

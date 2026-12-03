@@ -7,37 +7,33 @@ function UpdatePost(){
 
     const [titleErrorContent, setTitleErrorContent] = useState('')
     const [bodyErrorContent, setBodyErrorContent] = useState('')
-    const [isError, setIsError] = useState(false)
     const navigate = useNavigate()
 
 
     const location = useLocation()
 
     const post = location.state?.post
-
-    const [titleContent, setTitleContent] = useState(post?.title || '')
-    const [bodyContent, setBodyContent] = useState(post?.body || '')
-
-
+    console.log(post)
     const {updatePost} = useOutletContext()
+
+    const [titleContent, setTitleContent] = useState(post.title)
+    const [bodyContent, setBodyContent] = useState(post.body)
 
     function PostSubmit(){
 
-        if(titleContent.trim() === ""){
-            setTitleErrorContent('Please input title')
-            setIsError(true)
-        }else if(bodyContent.trim === ""){
-            setBodyErrorContent('Please input body')     
-            setIsError(true) 
-        }else{
-            setTitleErrorContent("")
-            setBodyErrorContent("")    
-            updatePost(post.id, titleContent, bodyContent)
-            navigate('/')                    
-        }
+
+        setTitleErrorContent("")
+        setBodyErrorContent("")    
+        
+             
+        navigate('/')
+
+        updatePost(post.id, titleContent, bodyContent)
 
 
     }
+                
+
 
 
     return(
@@ -57,7 +53,7 @@ function UpdatePost(){
                     value={titleContent} 
                     onChange={(e)=>{
                         setTitleContent(e.target.value)
-                        setIsError(false)
+
                     }}
                     />
                     <h3 className="text-red-500 font-bold font-roboto">{titleErrorContent}</h3>
@@ -67,7 +63,6 @@ function UpdatePost(){
                     value={bodyContent} 
                     onChange={(e)=>{
                         setBodyContent(e.target.value)
-                        setIsError(false)
                     }}
                     ></textarea>
                     <h3 className="text-red-500 font-bold font-roboto">{bodyErrorContent}</h3>
@@ -75,7 +70,6 @@ function UpdatePost(){
                         <button 
                         className="bg-yellow-300 hover:bg-yellow-400 active:bg-yellow-500 w-30 h-10 p-px rounded-xl hover:cursor-pointer"
                         type="submit" 
-                        disabled={isError}
                         >Update Post</button>
 
                     </div>
