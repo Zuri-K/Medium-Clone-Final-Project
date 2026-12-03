@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&display=swap');
+@import 'tailwindcss';
+
+
+
+
+@theme {
+    --font-serif: 'PT-Serif', serif;
+    --font-roboto: 'Roboto', sans-serif;
+    --font-boldTitle: 'Google-Sans-Flex', sans-serif;
+}
+
+
+.material-symbols-outlined{
+    font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 48;
+
+}
+
+.material-symbols-outlined.menu{
+        font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 48;
+        font-size:30px;
+
+}
+
+
+.material-symbols-outlined.active{
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+
+}
+
+.material-symbols-outlined.write{
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 48;
+    color:white;
+
+}
+
+.material-symbols-outlined.notif{
+    font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 48;
+    font-size:35px;
+    color:#757575;
+
+}
+
+
+.material-symbols-outlined.person{
+    font-size:30px;
+    color:#474747;
+}
+
+
+.material-symbols-outlined.book{
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 48;
+
+    font-size:50px;
+    color:black;
+}
